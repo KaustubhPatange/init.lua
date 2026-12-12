@@ -4,6 +4,8 @@ local lsp_servers = { "ts_ls", "eslint@4.8.0", "rust_analyzer", "lua_ls", "pyrig
 local formatters = require('kp.plugins.config.lsp.formatters')
 formatters.setup()
 
+require('kp.plugins.config.lsp.hover').setup()
+
 
 -- Special keymaps on current buffer based on lsp client
 local lsp_zero = require "lsp-zero"
@@ -13,7 +15,7 @@ lsp_zero.on_attach(function(client, bufnr)
   local opts = { buffer = bufnr, remap = false }
   nnoremap("gd", function() vim.lsp.buf.definition() end, "Go to definition", opts)
   nnoremap("gi", function() vim.lsp.buf.implementation() end, "Go to implementation", opts)
-  nnoremap("K", function() vim.lsp.buf.hover() end, "Show definition", opts)
+  nnoremap("K", function() vim.lsp.buf.hover() end, "Hover documentation", opts)
   nnoremap("<leader>ld", function() vim.diagnostic.open_float() end, "Hover diagnostic", opts)
   nnoremap("]d", function() vim.diagnostic.goto_next() end, "Next diagnostic", opts)
   nnoremap("[d", function() vim.diagnostic.goto_prev() end, "Previous diagnostic", opts)
