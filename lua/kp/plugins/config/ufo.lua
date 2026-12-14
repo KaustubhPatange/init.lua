@@ -1,5 +1,5 @@
 vim.o.foldcolumn = "0" -- '0' is not bad
-vim.o.foldlevel = 99 -- Using ufo provider need a large value, feel free to decrease the value
+vim.o.foldlevel = 99   -- Using ufo provider need a large value, feel free to decrease the value
 vim.o.foldlevelstart = 99
 vim.o.foldenable = true
 
@@ -29,10 +29,26 @@ local handler = function(virtText, lnum, endLnum, width, truncate)
   return newVirtText
 end
 
+-- Treesitter folds end on the line of the closing bracket. When that line goes
+-- on with more code (`} else {`, `} catch (e) {`, `) {`, `).map {`), closing the
+-- fold would hide it too, so end the fold one line earlier to keep it visible.
+local function treesitter_folds(bufnr)
+  local ranges = require("ufo").getFolds(bufnr, "treesitter")
+  if type(ranges) ~= "table" then return ranges end
+  local result = {}
+  for _, range in ipairs(ranges) do
+    local last = vim.api.nvim_buf_get_lines(bufnr, range.endLine, range.endLine + 1, false)[1] or ""
+    local rest = last:match "^%s*[%)%]}]+%s*(.-)%s*$"
+    if rest and rest ~= "" and not rest:match "^[,;%)%]}]+$" then range.endLine = range.endLine - 1 end
+    if range.endLine > range.startLine then table.insert(result, range) end
+  end
+  return result
+end
+
 require("ufo").setup {
   fold_virt_text_handler = handler,
   close_fold_kinds = {},
-  provider_selector = function(bufnr, filetype, buftype) return { "treesitter", "indent" } end,
+  provider_selector = function() return { treesitter_folds, "indent" } end,
 
   preview = {
     win_config = {
