@@ -8,6 +8,7 @@ return {
       "nvim-treesitter/nvim-treesitter-refactor",
       "folke/ts-comments.nvim",
       "nvim-treesitter/nvim-treesitter-context",
+      { "nvim-treesitter/nvim-treesitter-textobjects", branch = "master" }
     },
     cmd = {
       "TSBufDisable",

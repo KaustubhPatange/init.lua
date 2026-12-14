@@ -37,6 +37,30 @@ local opts = {
       },
     },
   },
+  textobjects = {
+    select = {
+      enable = true,
+      -- Automatically jump forward to textobj, similar to targets.vim
+      lookahead = true,
+      keymaps = {
+        ["af"] = { query = "@function.outer", desc = "Select outer function" },
+        ["if"] = { query = "@function.inner", desc = "Select inner function" },
+        ["ac"] = { query = "@class.outer", desc = "Select outer class" },
+        ["ic"] = { query = "@class.inner", desc = "Select inner class" },
+        ["aa"] = { query = "@parameter.outer", desc = "Select outer parameter" },
+        ["ia"] = { query = "@parameter.inner", desc = "Select inner parameter" },
+        ["ai"] = { query = "@conditional.outer", desc = "Select outer conditional" },
+        ["ii"] = { query = "@conditional.inner", desc = "Select inner conditional" },
+        ["al"] = { query = "@loop.outer", desc = "Select outer loop" },
+        ["il"] = { query = "@loop.inner", desc = "Select inner loop" },
+      },
+      selection_modes = {
+        -- Select whole line for function classes
+        ["@function.outer"] = "V",
+        ["@class.outer"] = "V",
+      }
+    }
+  },
 }
 require("nvim-treesitter.configs").setup(opts)
 
