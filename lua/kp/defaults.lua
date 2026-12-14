@@ -84,6 +84,9 @@ vim.keymap.set({ "n" }, "<C-j>", "<C-w>j", { silent = true })
 vim.keymap.set({ "n" }, "<C-k>", "<C-w>k", { silent = true })
 vim.keymap.set({ "n" }, "<C-l>", "<C-w>l", { silent = true })
 
+-- Search within visual mode
+vim.keymap.set("x", "/", "<Esc>/\\%V")
+
 -- Highlight current cursor line command
 local cursor_highlight = function()
   local timer = vim.loop.new_timer()
