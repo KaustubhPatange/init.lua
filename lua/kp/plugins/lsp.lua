@@ -13,7 +13,6 @@ return {
     "onsails/lspkind.nvim",
     "stevearc/conform.nvim",
     "mfussenegger/nvim-jdtls",
-    "pmizio/typescript-tools.nvim"
   },
   config = function() require "kp.plugins.config.lsp" end,
 }

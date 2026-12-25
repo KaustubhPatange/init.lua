@@ -1,5 +1,5 @@
 -- Add/Edit the server names
-local lsp_servers = { "ts_ls", "eslint@4.8.0", "rust_analyzer", "lua_ls", "pyright", "biome", "svelte" }
+local lsp_servers = { "tsc", "ts_ls", "eslint@4.8.0", "rust_analyzer", "lua_ls", "pyright", "biome", "svelte" }
 
 local formatters = require('kp.plugins.config.lsp.formatters')
 formatters.setup()
@@ -29,7 +29,6 @@ lsp_zero.on_attach(function(client, bufnr)
   -- Organize imports
   local clients_commands = {
     pyright = "pyright.organizeimports",
-    ts_ls = "_typescript.organizeImports",
   }
   for name, command in pairs(clients_commands) do
     if client.name == name then
@@ -86,9 +85,7 @@ require("kp.plugins.config.lsp.lua_ls").setup()
 require("kp.plugins.config.lsp.biome").setup()
 require("kp.plugins.config.lsp.kotlin_lsp").setup()
 require("kp.plugins.config.lsp.svelte").setup()
-
-local ts_tools = require("kp.plugins.config.lsp.ts-tools")
-ts_tools.setup()
+require("kp.plugins.config.lsp.tsc").setup()
 
 local jdtls = require('kp.plugins.config.lsp.jdtls')
 jdtls.setup()
