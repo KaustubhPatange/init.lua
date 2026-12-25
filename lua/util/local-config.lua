@@ -1,10 +1,10 @@
 -- ~/config/.nvim/lua/util/local-config.lua
 --
--- Loads a `config.lua` file from the project root automatically.
+-- Loads a `.lua` file from the project root automatically.
 --
 -- Search order (first match wins):
---   1. {project_root}/config.lua
---   2. {project_root}/.vscode/config.lua
+--   1. {project_root}/.lua
+--   2. {project_root}/.vscode/.lua
 --   3. Any parent directory walking up from cwd
 --
 -- Setup in init.lua:
